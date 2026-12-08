@@ -92,8 +92,8 @@ h1 {
 }
 .hero-art figcaption { position: absolute; z-index: 1; right: 1rem; bottom: .85rem; color: var(--ink); text-align: right; }
 
-.rules, .release { border-top: 1px solid var(--line); padding-block: 3rem 3.6rem; scroll-margin-top: 1rem; }
-.rules-heading, .release { display: grid; grid-template-columns: 1fr .85fr; gap: 2.75rem; }
+.rules, .campaign, .release { border-top: 1px solid var(--line); padding-block: 3rem 3.6rem; scroll-margin-top: 1rem; }
+.rules-heading, .campaign, .release { display: grid; grid-template-columns: 1fr .85fr; gap: 2.75rem; }
 h2 { font-size: clamp(2rem, 4vw, 3.45rem); font-weight: 830; letter-spacing: -.065em; line-height: 1.02; text-wrap: balance; }
 .rules-heading > p, .audience, article p { color: var(--muted); }
 .rules-heading > p { align-self: center; max-width: 31rem; }
@@ -104,8 +104,9 @@ h3 { margin-bottom: .35rem; font-size: 1.15rem; line-height: 1.3; font-weight: 7
 .gallery figure { position: relative; border: 1px solid var(--line); overflow: hidden; background: var(--panel); }
 .gallery img { aspect-ratio: 16 / 8.5; object-fit: cover; }
 .gallery figcaption { background: var(--panel); padding: .7rem .9rem; color: var(--muted); }
-.release .label { margin-bottom: .55rem; }
+.campaign .label, .release .label { margin-bottom: .55rem; }
 .audience { margin-top: 1rem; max-width: 33rem; }
+.mission-list { display: grid; grid-template-columns: repeat(2, 1fr); align-content: start; gap: 1rem 1.25rem; }
 .release-steps { display: grid; align-content: start; gap: 1.15rem; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; border-top: 1px solid var(--line); color: var(--muted); padding-block: 1.2rem 2rem; font-size: .9375rem; }
 .site-footer a { text-underline-offset: .25em; }
@@ -113,7 +114,7 @@ h3 { margin-bottom: .35rem; font-size: 1.15rem; line-height: 1.3; font-weight: 7
   .frame { width: calc(100% - 3rem); }
   .hero { min-height: auto; padding-block: 2.65rem; }
   .hero-art { margin-left: -1.6rem; }
-  .rules-heading, .release { gap: 1.75rem; }
+  .rules-heading, .campaign, .release { gap: 1.75rem; }
 }
 @media (max-width: 42rem) {
   .frame { width: calc(100% - 2rem); }
@@ -121,7 +122,7 @@ h3 { margin-bottom: .35rem; font-size: 1.15rem; line-height: 1.3; font-weight: 7
   .site-header nav { gap: .75rem; font-size: .875rem; }
   .wordmark { gap: .4rem; }
   .wordmark span { width: .625rem; height: .625rem; }
-  .hero, .rules-heading, .mechanics, .release { grid-template-columns: 1fr; }
+  .hero, .rules-heading, .mechanics, .campaign, .release { grid-template-columns: 1fr; }
   .hero { gap: 1.6rem; padding-block: 2.3rem; }
   .hero-copy { padding: 0; }
   h1 { font-size: clamp(3.35rem, 15vw, 6.2rem); }
@@ -129,10 +130,14 @@ h3 { margin-bottom: .35rem; font-size: 1.15rem; line-height: 1.3; font-weight: 7
   .hero-art img { min-height: 0; aspect-ratio: 16 / 10; }
   .hero-art::after { background: linear-gradient(0deg, #1115129c 0%, transparent 42%); }
   .hero-art figcaption { left: .65rem; right: .65rem; bottom: .6rem; font-size: .75rem; }
-  .rules, .release { padding-block: 2.15rem; }
+  .rules, .campaign, .release { padding-block: 2.15rem; }
   .rules-heading { gap: .75rem; }
   .mechanics { gap: 1rem; margin-block: 1.35rem; }
   .gallery { grid-template-columns: 1fr; gap: .75rem; }
+}
+@media (max-width: 30rem) {
+  .site-header { grid-template-columns: 1fr auto; row-gap: .6rem; padding-block: .65rem; }
+  .site-header nav { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
